@@ -14,7 +14,7 @@ if (!canonPath.endsWith('/') && !/\.[a-z0-9]+$/i.test(canonPath)) canonPath += '
 const canonical = new URL(canonPath, 'https://mountm.tech').href;
 const is404 = canonPath === '/404/' || canonPath === '/404.html';
 const nav = [ ['/work/', 'Work'], ['/services/', 'Services'], ['/about/', 'About'] ];
-const email = 'mountmtech@gmail.com';
+const email = 'michael@mountm.tech';
 // Review builds: PUBLIC_THEME=evergreen|alpenglow|dusk, served at /colors/<theme>/.
 const theme = import.meta.env.PUBLIC_THEME || '';
 const brand = theme ? `/brand/${theme}` : '/brand';
