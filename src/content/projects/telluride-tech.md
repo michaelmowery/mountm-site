@@ -1,13 +1,15 @@
 ---
 name: Telluride Tech
-summary: Earlier IT and web services brand, now part of Mount M Technologies.
+summary: Mount M's local IT support brand for homes and businesses in Telluride.
 category: Website
-status: Past work
+status: Live
+statusNote: Existing clients only
 platforms: [Web]
-tech: [WordPress, Self-hosted]
 url: https://telluridetech.com
 icon: "https://telluridetech.com/brand/telluridetech-logo.png"
 iconFit: contain
 order: 30
 ---
-Telluride Tech offered WordPress and Shopify websites, software development and IT support to local businesses. That work now continues under Mount M Technologies.
+Telluride Tech is the hands-on side of Mount M: computers, networks and Wi-Fi, printers and devices, and backups for homes and small offices around Telluride. It is currently serving existing clients only.
+
+App, website and custom software work that Telluride Tech used to take on now happens under Mount M Technologies.
