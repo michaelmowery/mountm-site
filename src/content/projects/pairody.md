@@ -3,7 +3,7 @@ name: Pairody
 summary: Memory match, played by ear. Every card is a sound, and you find the pairs by listening.
 category: App
 status: Live
-statusNote: Live on the web. iOS app on the way, Android to follow.
+statusNote: Live on the web and the App Store. Android coming soon.
 platforms: [Web (installable PWA), iOS]
 tech: [HTML, CSS, JavaScript, Capacitor, Service worker]
 url: https://pairody.app

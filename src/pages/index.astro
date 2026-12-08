@@ -1,72 +1,166 @@
 ---
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
-import Feature from '../components/Feature.astro';
-import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const featured = all.filter(p => p.data.featured);
-const quoted = all.find(p => p.data.quote);
-const more = all.filter(p => !p.data.featured && p.data.status === 'Live').slice(0, 3);
-const services = [
-  ['📱', 'Mobile apps', 'iPhone, iPad and Android apps, built once and shipped to the web and the app stores.'],
-  ['🌐', 'Websites', 'Fast, good-looking sites on WordPress, Shopify or custom code, built to be easy to update.'],
-  ['⚙️', 'Web apps', 'Custom tools and online services, from first sketch to a working product.'],
-  ['🛡️', 'Hosting and care', 'Domains, hosting, updates and backups handled, so your site stays fast and secure.'],
+const live = all.filter(p => p.data.status === 'Live');
+const apps = all.filter(p => p.data.category === 'App' || p.data.category === 'Game');
+const years = new Date().getFullYear() - 2008;
+// Each project gets its own color, taken from its icon.
+const accent: Record<string, string> = {
+  'pairody': '#FF6A55', 'noodlit': '#243355', 'meander-me': '#645D9C', 'thetown-buzz': '#1F4E6E',
+  'telluride-buzz': '#2E78B0', 'telluride-solitaire': '#0B5D3B', 'telluride-cards': '#9A6B2F',
+  'photofetch': '#2F6BFF', 'alpen-schatz': '#B23A3A', 'michael-mowery-media': '#1C2A44',
+  'telluride-tech': '#2B4C8C', 'colorado-cards': '#6B7A3A',
+};
+const cats = [['all', 'All'], ['App', 'Apps'], ['Game', 'Games'], ['Website', 'Websites'], ['Client work', 'Client work']];
+const count = (c: string) => c === 'all' ? all.length : all.filter(p => p.data.category === c).length;
+const stats = [
+  [`${years}`, 'years as Mount M'], ['30+', 'years writing software'], [`${live.length}`, 'projects live now'], [`${apps.length}`, 'apps and games'],
 ];
+const how = [
+  ['You talk to the person building it.', 'No account managers or hand-offs. One developer, start to finish.'],
+  ['Small and finished beats big and someday.', 'Ship a solid first version fast, then improve it with real use.'],
+  ['Local when it matters.', 'Based in Telluride. Happy to meet at the coffee shop or on the gondola.'],
+  ['Built to last.', 'Plain, fast, well-documented code you own, on hosting you control.'],
+  ['I use my own stuff.', 'Pairody, Noodlit and TheTown.Buzz are my own products, so I live with the same tradeoffs.'],
+];
+const hero = 'https://michaelmowerymedia.com/wp-content/uploads/2021/11/5-Telluride-Essence-Sunsets-dont-care-about-Shoulder-Seasons-20160422135-scaled-1.jpg';
 ---
 <Base>
-  <section class="hero">
+
+  <section class="pv-hero" style={`--hero:url('${hero}')`}>
     <div class="wrap">
-      <div class="eyebrow">Mount M Technologies · Telluride, Colorado</div>
-      <h1>Apps and websites, <span class="grad-text">built to be used.</span></h1>
-      <p class="lead">I design and build mobile apps, websites and web tools for businesses and people with an idea. You can try my own apps below.</p>
+      <a class="pv-wx" id="pv-wx" href="https://telluride.buzz" hidden data-umami-event="conditions-chip">
+        <span class="dot"></span><span id="pv-wx-text">Telluride now</span>
+      </a>
+      <h1>Apps and websites,<br />built at 8,750 feet.</h1>
+      <p class="pv-lead">I'm Michael. One developer, 30+ years, in a box canyon in the San Juan Mountains. I build apps and websites for clients, and a few of my own.</p>
       <div class="actions">
-        <a class="btn btn-primary" href={u("/contact/")} data-umami-event="start-project" data-umami-event-from="home-hero">Start a project</a>
-        <a class="btn btn-ghost" href={u("/work/")}>See the work</a>
+        <a class="btn btn-primary" href={u('/contact/')}>Start a project</a>
+        <a class="btn pv-ghost" href="#apps">See what I've built</a>
+      </div>
+      <p class="pv-credit">Photo: Colorado Avenue at sunset, by Michael Mowery</p>
+    </div>
+  </section>
+
+  <section class="pv-stats topo">
+    <div class="wrap">
+      {stats.map(([n, l]) => <div class="stat"><strong>{n}</strong><span>{l}</span></div>)}
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap">
+      <div class="section-head"><h2>Things I've made</h2><p>Every one designed, built and run from Telluride.</p></div>
+      <div class="pv-filters" role="tablist">
+        {cats.map(([k, l], i) => <button type="button" data-cat={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l} <span>{count(k)}</span></button>)}
+      </div>
+      <div class="pv-grid">
+        {all.map(p => {
+          const d = p.data; const c = accent[p.id] || '#4A515E';
+          const initials = d.name.replace(/^(\w)\w*[\s.]*(\w?).*/, '$1$2').toUpperCase().slice(0, 2);
+          return (
+            <a class="pv-app" href={u(`/work/${p.id}/`)} data-cat={d.category} style={`--c:${c}`}>
+              <div class="pv-tile">
+                {d.icon ? <img class={d.iconFit === 'contain' ? 'contain' : ''} src={u(d.icon)} alt="" width="72" height="72" loading="lazy" /> : <span>{initials}</span>}
+              </div>
+              <div>
+                <h3>{d.name}</h3>
+                <p>{d.summary}</p>
+                <span class="pv-tag">{d.status === 'Live' ? d.category : d.status}</span>
+              </div>
+            </a>
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <section style="padding-top:24px">
+  <section class="topo pv-how">
     <div class="wrap">
-      <div class="section-head"><h2>What I build</h2><a href={u("/services/")}>How it works →</a></div>
-      <div class="services">
-        {services.map(([i, t, d]) => <div class="service"><div class="icon" aria-hidden="true">{i}</div><h3>{t}</h3><p>{d}</p></div>)}
-      </div>
+      <div class="section-head"><h2>How I work</h2></div>
+      <ol class="pv-list">
+        {how.map(([t, d]) => <li><div><strong>{t}</strong> {d}</div></li>)}
+      </ol>
     </div>
   </section>
-
-  <section>
-    <div class="wrap">
-      <div class="section-head"><h2>Featured apps</h2><p>Designed, built and shipped by Mount M.</p></div>
-      <div class="featured">{featured.map(p => <Feature p={p} />)}</div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="section-head"><h2>More work</h2><a href={u("/work/")}>All projects →</a></div>
-      <div class="grid">{more.map(p => <ProjectCard p={p} />)}</div>
-    </div>
-  </section>
-
-  {quoted && (
-  <section style="padding-top:0">
-    <div class="wrap">
-      <h2>What clients say</h2>
-      <blockquote class="testimonial"><p>“{quoted.data.quote}”</p><cite>{quoted.data.quoteBy}</cite></blockquote>
-    </div>
-  </section>
-  )}
 
   <section>
     <div class="wrap">
       <div class="cta">
         <h2>Have an app or website in mind?</h2>
         <p>Tell me what you're trying to do. I'll reply with ideas, a rough timeline and what it would take.</p>
-        <a class="btn" href={u("/contact/")} data-umami-event="start-project" data-umami-event-from="home-cta">Start a project</a>
+        <a class="btn" href={u('/contact/')}>Start a project</a>
       </div>
     </div>
   </section>
+
+  <script is:inline>
+    // Filters
+    document.querySelectorAll('.pv-filters button').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.pv-filters button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+      const c = b.dataset.cat;
+      document.querySelectorAll('.pv-app').forEach(a => { a.hidden = c !== 'all' && a.dataset.cat !== c; });
+    }));
+    // Live Telluride conditions from the National Weather Service (same source as telluride.buzz)
+    (async () => {
+      try {
+        const pt = await (await fetch('https://api.weather.gov/points/37.9375,-107.8123')).json();
+        const fc = await (await fetch(pt.properties.forecastHourly)).json();
+        const h = fc.properties.periods[0];
+        document.getElementById('pv-wx-text').textContent = `Telluride now: ${h.temperature}°${h.temperatureUnit}, ${h.shortForecast.toLowerCase()}`;
+        document.getElementById('pv-wx').hidden = false;
+      } catch (e) {}
+    })();
+  </script>
 </Base>
+
+<style is:global>
+
+  .pv-hero { position: relative; color: #fff; padding: 120px 0 72px; min-height: 78vh; display: flex; align-items: end;
+    background: linear-gradient(90deg, rgba(8,14,28,.82) 0%, rgba(8,14,28,.5) 45%, rgba(8,14,28,.05) 85%), linear-gradient(180deg, rgba(8,14,28,0) 60%, rgba(8,14,28,.55) 100%), var(--hero) center 55% / cover no-repeat, #1B2333; }
+  .pv-hero h1 { color: #fff; font-size: clamp(2.4rem, 6.2vw, 4.6rem); max-width: 12em; text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+  .pv-lead { font-size: 1.2rem; max-width: 34em; color: rgba(255,255,255,.9); }
+  .pv-hero .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .pv-ghost { color: #fff; border-color: rgba(255,255,255,.5); background: rgba(255,255,255,.08); backdrop-filter: blur(6px); }
+  .pv-credit { margin: 28px 0 0; font-size: .78rem; color: rgba(255,255,255,.6); }
+  .pv-wx { display: inline-flex; align-items: center; gap: 8px; padding: .4em .95em; margin-bottom: 18px; border-radius: 999px; font-size: .88rem; font-weight: 600; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.28); backdrop-filter: blur(8px); }
+  .pv-wx:hover { text-decoration: none; background: rgba(255,255,255,.22); }
+  .pv-wx[hidden] { display: none; }
+  .pv-wx .dot { width: 8px; height: 8px; border-radius: 50%; background: #5BE39A; box-shadow: 0 0 0 3px rgba(91,227,154,.25); }
+
+  .topo { position: relative; isolation: isolate; }
+  .topo::before { content: ''; position: absolute; inset: 0; z-index: -1; background: url('/img/topo.svg') center / cover; opacity: .35; pointer-events: none; }
+  @media (prefers-color-scheme: dark) { .topo::before { opacity: .22; } }
+
+  .pv-stats { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  .pv-stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .stat strong { display: block; font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+  .stat span { color: var(--muted); font-weight: 600; font-size: .95rem; }
+  @media (max-width: 700px) { .pv-stats .wrap { grid-template-columns: repeat(2, 1fr); gap: 26px 16px; } }
+
+  .pv-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .pv-filters button { font: inherit; font-size: .9rem; font-weight: 600; padding: .45em 1em; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; }
+  .pv-filters button span { color: var(--muted); font-weight: 500; margin-left: 2px; }
+  .pv-filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .pv-filters button[aria-pressed="true"] span { color: inherit; opacity: .7; }
+
+  .pv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .pv-app { display: grid; grid-template-columns: 72px 1fr; gap: 16px; align-items: start; padding: 20px; border-radius: 20px; color: inherit; background: var(--card); border: 1px solid var(--line); border-top: 4px solid var(--c); transition: transform .15s, box-shadow .15s; }
+  .pv-app:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0 14px 30px color-mix(in srgb, var(--c) 22%, transparent); }
+  .pv-app[hidden] { display: none; }
+  .pv-tile { width: 72px; height: 72px; border-radius: 18px; overflow: hidden; background: var(--c); display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 1.3rem; box-shadow: 0 4px 14px color-mix(in srgb, var(--c) 35%, transparent); }
+  .pv-tile img { width: 100%; height: 100%; object-fit: cover; }
+  .pv-tile img.contain { object-fit: contain; background: #fff; padding: 6px; }
+  .pv-app h3 { margin: 2px 0 .25em; font-size: 1.1rem; }
+  .pv-app p { margin: 0 0 10px; color: var(--muted); font-size: .93rem; line-height: 1.5; }
+  .pv-tag { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--c); }
+  @media (prefers-color-scheme: dark) { .pv-tag { color: color-mix(in srgb, var(--c) 55%, #fff); } }
+
+  .pv-list { list-style: none; counter-reset: h; padding: 0; margin: 0; display: grid; gap: 4px; max-width: 46em; }
+  .pv-list li { counter-increment: h; display: grid; grid-template-columns: 3.2em 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .pv-list li::before { content: counter(h, decimal-leading-zero) '.'; font-weight: 800; color: var(--blue-2); font-variant-numeric: tabular-nums; }
+  .pv-list strong { color: var(--ink); }
+  @media (max-width: 600px) { .pv-hero { background-position: 0 0, 0 0, 62% 55%; min-height: 70vh; padding-top: 90px; } .pv-grid { grid-template-columns: 1fr; } }
+</style>

@@ -3,7 +3,7 @@ name: Noodlit
 summary: A fading scratchpad for getting ideas out of your head, with 53 scenes that take your scribbles back.
 category: App
 status: Live
-statusNote: Live on the web. iOS app on the way, Android to follow.
+statusNote: Live on the web and the App Store. Android coming soon.
 platforms: [Web (installable PWA), iOS]
 tech: [HTML Canvas, JavaScript, Capacitor, Service worker]
 url: https://noodlit.app
