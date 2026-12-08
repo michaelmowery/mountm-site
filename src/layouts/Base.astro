@@ -3,8 +3,8 @@ import { u } from '../lib/url';
 import { UMAMI_WEBSITE_ID, UMAMI_SRC, UMAMI_DOMAINS } from '../lib/analytics';
 import '../styles/global.css';
 import '../styles/themes.css';
-interface Props { title?: string; description?: string; }
-const { title, description = 'Mount M Technologies designs and builds apps and websites. Based in Telluride, Colorado.' } = Astro.props;
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const { title, noindex = false, description = 'Mount M Technologies designs and builds apps and websites. Based in Telluride, Colorado.' } = Astro.props;
 const fullTitle = title ? `${title} · Mount M Technologies` : 'Mount M Technologies · Apps and websites, built in Telluride';
 const path = Astro.url.pathname;
 // Canonical: always https://mountm.tech + the page path (base stripped, trailing slash).
@@ -30,7 +30,7 @@ const groups = [
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  {theme && <meta name="robots" content="noindex, nofollow" />}
+  {(theme || noindex) && <meta name="robots" content="noindex, nofollow" />}
   {!is404 && <link rel="canonical" href={canonical} />}
   <meta property="og:url" content={canonical} />
   <link rel="icon" href={u(theme ? `${brand}/favicon.svg` : "/favicon.svg")} type="image/svg+xml" />
