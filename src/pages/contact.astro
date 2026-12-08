@@ -1,14 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 const form = 'https://forms.clickup.com/8533149/f/84d4x-17591/EJCU58AQ5FXCC7GDX8';
 const email = 'michael@mountm.tech';
 ---
 <Base title="Contact" description="Start a project with Mount M Technologies, or ask a question about one of our apps.">
-  <section class="hero">
+  <PageHero eyebrow="Contact" title="Let's talk." lead="Tell me about a project you have in mind, or send a question or feedback about one of the apps. I'll get back to you within a couple of business days." />
+  <section style="padding-top:40px">
     <div class="wrap">
-      <div class="eyebrow">Contact</div>
-      <h1>Let's talk</h1>
-      <p class="lead">Tell me about a project you have in mind, or send a question or feedback about one of the apps. I'll get back to you within a couple of business days.</p>
       <div class="form-embed">
         <iframe class="clickup-embed clickup-dynamic-height" src={form} title="Contact form" loading="lazy" width="100%" height="900"></iframe>
       </div>

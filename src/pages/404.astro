@@ -1,5 +1,10 @@
 ---
 import { u } from '../lib/url';
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 ---
-<Base title="Not found"><section class="hero"><div class="wrap"><h1>Page not found</h1><p class="lead">That page doesn't exist. <a href={u("/")}>Go home</a> or <a href={u("/work/")}>see the work</a>.</p></div></section></Base>
+<Base title="Not found">
+  <PageHero eyebrow="404" title="Off the trail." lead="That page doesn't exist.">
+    <div class="actions"><a class="btn btn-primary" href={u("/")}>Go home</a><a class="btn pv-ghost" href={u("/work/")}>See the work</a></div>
+  </PageHero>
+</Base>

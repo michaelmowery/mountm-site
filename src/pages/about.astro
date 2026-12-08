@@ -1,18 +1,31 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
 import { u } from '../lib/url';
+const years = new Date().getFullYear() - 2008;
 ---
 <Base title="About" description="About Mount M Technologies and Michael Mowery.">
-  <section class="hero">
-    <div class="wrap prose">
-      <div class="eyebrow">About</div>
-      <h1>Mount M Technologies</h1>
-      <p class="lead">A small development studio in Telluride, Colorado, run by Michael Mowery.</p>
-      <p>Mount M Technologies, LLC was formed in Colorado in 2008. Its early work was websites and IT support for local businesses under the Telluride Tech name. Today it focuses on apps and websites, for clients and as its own products.</p>
-      <p>Pairody and Noodlit are two of those products: playful, polished apps that run on the web and are heading to the App Store and Google Play. The same care goes into every client project, whether it's a Shopify store, a WordPress site or a custom tool.</p>
-      <p>Outside of work, Michael writes about Telluride, travel and cooking at <a href="https://meander.me">MeanderMe</a>.</p>
-      <p><a class="btn btn-primary" href={u("/contact/")} data-umami-event="start-project" data-umami-event-from="about">Say hello</a></p>
-      <p class="profiles">Find Michael on <a href="https://www.linkedin.com/in/michaelmowery/" rel="me noopener" data-umami-event="profile" data-umami-event-site="linkedin">LinkedIn</a>, <a href="https://github.com/michaelmowery" rel="me noopener" data-umami-event="profile" data-umami-event-site="github">GitHub</a>, or see his <a href="https://mmml.ink/Career" rel="noopener" data-umami-event="profile" data-umami-event-site="resume">resume</a>.</p>
+  <PageHero eyebrow="About" title="A one-person studio<br />in a box canyon." lead="Mount M Technologies is Michael Mowery, building apps and websites from Telluride, Colorado." />
+  <section>
+    <div class="wrap ab-grid">
+      <div class="prose">
+        <p>Mount M Technologies, LLC was formed in Colorado in 2008. Its early work was websites and IT support for local businesses under the Telluride Tech name. Today it focuses on apps and websites, for clients and as its own products.</p>
+        <p>Pairody and Noodlit are two of those products: playful, polished apps that run on the web and on the App Store, with Google Play on the way. The same care goes into every client project, whether it's a Shopify store, a WordPress site or a custom tool.</p>
+        <p>Michael is also a photographer (that's his photo of Colorado Avenue on the home page) and writes about Telluride, travel and cooking at <a href="https://meander.me">MeanderMe</a>.</p>
+        <p style="margin-top:24px"><a class="btn btn-primary" href={u("/contact/")} data-umami-event="start-project" data-umami-event-from="about">Say hello</a></p>
+      </div>
+      <dl class="ab-facts">
+        <div><dt>Based in</dt><dd>Telluride, Colorado · 8,750 ft</dd></div>
+        <div><dt>Mount M since</dt><dd>2008 ({years} years)</dd></div>
+        <div><dt>Writing software</dt><dd>30+ years</dd></div>
+        <div><dt>Builds</dt><dd>iOS, Android and web apps, websites, custom tools</dd></div>
+        <div><dt>Elsewhere</dt><dd class="profiles" style="margin:2px 0 0">
+          <a href="https://www.linkedin.com/in/michaelmowery/" rel="me noopener" data-umami-event="profile" data-umami-event-site="linkedin">LinkedIn</a> ·
+          <a href="https://github.com/michaelmowery" rel="me noopener" data-umami-event="profile" data-umami-event-site="github">GitHub</a> ·
+          <a href="https://mmml.ink/Career" rel="noopener" data-umami-event="profile" data-umami-event-site="resume">Resume</a> ·
+          <a href="https://michaelmowerymedia.com" rel="noopener">Photography</a>
+        </dd></div>
+      </dl>
     </div>
   </section>
 </Base>

@@ -1,0 +1,14 @@
+---
+// Dark topo-line hero band for subpages, matching the home page hero.
+interface Props { eyebrow?: string; title: string; lead?: string; color?: string; }
+const { eyebrow, title, lead, color } = Astro.props;
+---
+<section class="pg-hero topo" style={color ? `--c:${color}` : undefined}>
+  <div class="wrap">
+    <slot name="top" />
+    {eyebrow && <div class="pg-eyebrow">{eyebrow}</div>}
+    <h1 set:html={title} />
+    {lead && <p class="pv-lead">{lead}</p>}
+    <slot />
+  </div>
+</section>

@@ -1,31 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import PageHero from '../../components/PageHero.astro';
+import AppGrid from '../../components/AppGrid.astro';
+import { u } from '../../lib/url';
 import { getCollection } from 'astro:content';
-const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const groups = [
-  ['Apps and games', all.filter(p => p.data.status !== 'Coming soon' && (p.data.category === 'App' || p.data.category === 'Game'))],
-  ['Websites', all.filter(p => p.data.status !== 'Coming soon' && p.data.category === 'Website')],
-  ['Client work', all.filter(p => p.data.status !== 'Coming soon' && p.data.category === 'Client work')],
-  ['Coming soon', all.filter(p => p.data.status === 'Coming soon')],
-] as const;
+const all = await getCollection('projects');
+const live = all.filter(p => p.data.status === 'Live').length;
+const soon = all.filter(p => p.data.status === 'Coming soon').length;
 ---
 <Base title="Work" description="Apps, games, websites and client projects by Mount M Technologies.">
-  <section class="hero" style="padding-bottom:24px">
-    <div class="wrap">
-      <div class="eyebrow">Work</div>
-      <h1>Things I've built</h1>
-      <p class="lead">My own apps and sites, work for clients, and what's coming next.</p>
-    </div>
+  <PageHero eyebrow="Work" title="Things I've made." lead={`${all.length} projects, ${live} live today and ${soon} on the way. Apps and games I build and run myself, websites, and work for clients, all from Telluride.`} />
+  <section>
+    <div class="wrap"><AppGrid /></div>
   </section>
-  <section style="padding-top:24px">
+  <section style="padding-top:0">
     <div class="wrap">
-      {groups.map(([title, items]) => items.length > 0 && (
-        <div class="group">
-          <h2>{title}</h2>
-          <div class="grid">{items.map(p => <ProjectCard p={p} />)}</div>
-        </div>
-      ))}
+      <div class="cta">
+        <h2>Want something like this?</h2>
+        <p>Tell me what you're trying to do. I'll reply with ideas, a rough timeline and what it would take.</p>
+        <a class="btn" href={u('/contact/')} data-umami-event="start-project" data-umami-event-from="work">Start a project</a>
+      </div>
     </div>
   </section>
 </Base>

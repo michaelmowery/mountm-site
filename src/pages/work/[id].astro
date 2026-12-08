@@ -1,5 +1,6 @@
 ---
 import { u } from '../../lib/url';
+import { accentFor } from '../../lib/accent';
 import Base from '../../layouts/Base.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
@@ -9,36 +10,45 @@ export async function getStaticPaths() {
 const { p } = Astro.props;
 const d = p.data;
 const { Content } = await render(p);
-const badge = d.status === 'Live' ? 'live' : d.status === 'Coming soon' ? 'soon' : 'past';
-const host = (u?: string) => u ? new URL(u).hostname.replace(/^www\./, '') : '';
+const c = accentFor(p.id);
+const host = (x?: string) => x ? new URL(x).hostname.replace(/^www\./, '') : '';
+const initials = d.name.replace(/^(\w)\w*[\s.]*(\w?).*/, '$1$2').toUpperCase().slice(0, 2);
 ---
 <Base title={d.name} description={d.summary}>
-  <section class="hero">
+  <section class="pg-hero topo" style={`--c:${c}`}>
     <div class="wrap">
       <a class="back" href={u("/work/")}>← All work</a>
-      <div class="project-hero">
-        <div>
-          <div class="eyebrow">{d.category} · <span class={`badge ${badge}`}>{d.status}</span></div>
-          <h1 class="titled">{d.icon && <img class={`app-icon lg${d.iconFit === "contain" ? " contain" : ""}`} src={u(d.icon)} onerror="this.remove()" alt="" width="72" height="72" />}{d.name}</h1>
-          <p class="lead">{d.summary}</p>
-          <div class="prose"><Content /></div>
-          {d.quote && <blockquote class="testimonial" style="margin:24px 0 0"><p>“{d.quote}”</p><cite>{d.quoteBy}</cite></blockquote>}
-          <div class="links" style="margin-top:20px">
-            {d.url && d.status !== 'Coming soon' && <a class="btn btn-primary" href={d.url} data-umami-event="visit-project" data-umami-event-project={d.name}>Visit {host(d.url)}</a>}
-            {d.repo && <a class="btn btn-ghost" href={d.repo}>Code on GitHub</a>}
-          </div>
-          {d.category === 'App' && d.status === 'Live' && <p class="soon" style="margin-top:14px">On the App Store · Google Play coming soon</p>}
-          {['App', 'Game'].includes(d.category) && d.status === 'Live' && <p class="app-help">Questions, feedback or need help with {d.name}? <a href={u("/contact/")}>Contact us</a>.</p>}
+      <div class="pg-eyebrow" style="margin-top:18px">{d.category}{d.status !== 'Live' && <span class="pj-status">{d.status}</span>}</div>
+      <div class="pj-head">
+        <div class="pv-tile">
+          {d.icon ? <img class={d.iconFit === 'contain' ? 'contain' : ''} src={u(d.icon)} alt="" width="96" height="96" /> : <span>{initials}</span>}
         </div>
-        <div>
-          {d.image && <div class="shot"><img src={u(d.image)} alt={`${d.name} screenshot`} /></div>}
-          <dl class="meta">
-            {d.statusNote && <div><dt>Status</dt><dd>{d.statusNote}</dd></div>}
-            {d.platforms.length > 0 && <div><dt>Platforms</dt><dd>{d.platforms.join(', ')}</dd></div>}
-            {d.tech.length > 0 && <div><dt>Built with</dt><dd>{d.tech.join(', ')}</dd></div>}
-            {d.privacy && <div><dt>Support</dt><dd><a href={d.support}>Support</a> · <a href={d.privacy}>Privacy policy</a></dd></div>}
-          </dl>
-        </div>
+        <h1>{d.name}</h1>
+      </div>
+      <p class="pv-lead" style="margin-top:18px">{d.summary}</p>
+      <div class="actions">
+        {d.url && d.status !== 'Coming soon' && <a class="btn btn-primary" href={d.url} data-umami-event="visit-project" data-umami-event-project={d.name}>Visit {host(d.url)}</a>}
+        {d.repo && <a class="btn pv-ghost" href={d.repo}>Code on GitHub</a>}
+      </div>
+    </div>
+  </section>
+  <section style={`--c:${c}`}>
+    <div class="wrap pj-body">
+      <div>
+        <div class="prose"><Content /></div>
+        {d.quote && <blockquote class="testimonial" style={`margin:24px 0 0;border-left-color:${c}`}><p>“{d.quote}”</p><cite>{d.quoteBy}</cite></blockquote>}
+        {d.category === 'App' && d.status === 'Live' && <p class="soon" style="margin-top:18px">On the App Store · Google Play coming soon</p>}
+        {['App', 'Game'].includes(d.category) && d.status === 'Live' && <p class="app-help">Questions, feedback or need help with {d.name}? <a href={u("/contact/")}>Contact us</a>.</p>}
+      </div>
+      <div>
+        {d.image && <div class="shot"><img src={u(d.image)} alt={`${d.name} screenshot`} /></div>}
+        <dl class="meta">
+          {d.statusNote && <div><dt>Status</dt><dd>{d.statusNote}</dd></div>}
+          {d.platforms.length > 0 && <div><dt>Platforms</dt><dd>{d.platforms.join(', ')}</dd></div>}
+          {d.tech.length > 0 && <div><dt>Built with</dt><dd>{d.tech.join(', ')}</dd></div>}
+          {d.privacy && <div><dt>Support</dt><dd><a href={d.support}>Support</a> · <a href={d.privacy}>Privacy policy</a></dd></div>}
+          <div><dt>Made in</dt><dd>Telluride, Colorado</dd></div>
+        </dl>
       </div>
     </div>
   </section>

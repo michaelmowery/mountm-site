@@ -3,6 +3,7 @@ import { u } from '../lib/url';
 import { UMAMI_WEBSITE_ID, UMAMI_SRC, UMAMI_DOMAINS } from '../lib/analytics';
 import '../styles/global.css';
 import '../styles/themes.css';
+import '../styles/character.css';
 interface Props { title?: string; description?: string; noindex?: boolean; }
 const { title, noindex = false, description = 'Mount M Technologies designs and builds apps and websites. Based in Telluride, Colorado.' } = Astro.props;
 const fullTitle = title ? `${title} · Mount M Technologies` : 'Mount M Technologies · Apps and websites, built in Telluride';

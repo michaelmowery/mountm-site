@@ -1,0 +1,37 @@
+---
+// Sindre-style grid of every project, with category filters. Used on Home and Work.
+import { u } from '../lib/url';
+import { accentFor } from '../lib/accent';
+import { getCollection } from 'astro:content';
+const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const cats = [['all', 'All'], ['App', 'Apps'], ['Game', 'Games'], ['Website', 'Websites'], ['Client work', 'Client work']];
+const count = (c: string) => c === 'all' ? all.length : all.filter(p => p.data.category === c).length;
+---
+<div class="pv-filters">
+  {cats.filter(([k]) => count(k) > 0).map(([k, l], i) => <button type="button" data-cat={k} aria-pressed={i === 0 ? 'true' : 'false'}>{l} <span>{count(k)}</span></button>)}
+</div>
+<div class="pv-grid">
+  {all.map(p => {
+    const d = p.data;
+    const initials = d.name.replace(/^(\w)\w*[\s.]*(\w?).*/, '$1$2').toUpperCase().slice(0, 2);
+    return (
+      <a class="pv-app" href={u(`/work/${p.id}/`)} data-cat={d.category} style={`--c:${accentFor(p.id)}`}>
+        <div class="pv-tile">
+          {d.icon ? <img class={d.iconFit === 'contain' ? 'contain' : ''} src={u(d.icon)} alt="" width="72" height="72" loading="lazy" /> : <span>{initials}</span>}
+        </div>
+        <div>
+          <h3>{d.name}</h3>
+          <p>{d.summary}</p>
+          <span class="pv-tag">{d.status === 'Live' ? d.category : d.status}</span>
+        </div>
+      </a>
+    );
+  })}
+</div>
+<script is:inline>
+  document.querySelectorAll('.pv-filters button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.pv-filters button').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    const c = b.dataset.cat;
+    document.querySelectorAll('.pv-app').forEach(a => { a.hidden = c !== 'all' && a.dataset.cat !== c; });
+  }));
+</script>
